@@ -9,14 +9,14 @@
         <img :src="(`${juego.background_image}`)" class="card-img-top" style="max-height: 7.8rem"  />
         <div class="card-body">
           <h5 class="card-title">{{ juego.name }}</h5>
-          <p class="card-text" >
+          <div class="card-text">
             <ul class="list-group list-group-flush">
               <li class="list-group-item">Id: {{ juego.id }}</li>
               <li class="list-group-item">Rating: {{ juego.rating }}</li>
               <li class="list-group-item">Released: {{ juego.released }}</li>
               <li class="list-group-item">Updated: {{ juego.updated }}</li>
             </ul> 
-          </p>
+          </div>
           <button
             @click="juegoSelected = juego.id"
             data-bs-toggle="modal"

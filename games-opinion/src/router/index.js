@@ -1,12 +1,9 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home.vue";
 import Administracion from "../views/Administracion.vue";
 import Editar from "../views/Editar.vue"
 import Navbar from "../components/Navbar.vue"
 import Opiniones from "../views/Opiniones.vue"
-Vue.use(VueRouter);
-
 const routes = [
   {
     path: "/",
@@ -40,14 +37,13 @@ const routes = [
    component: ()=>import("../views/Error.vue")
   },
   {
-    path: "/:catchAll(.*)",
-    redirect: "404"
+    path: "/:pathMatch(.*)*",
+    redirect: "/404"
   }
 ];
 
-const router = new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes
 });
 
